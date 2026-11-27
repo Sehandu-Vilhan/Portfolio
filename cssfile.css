@@ -464,3 +464,8 @@ body {
 /* 
 ```[cite: 1] */
 
+
+
+  #target-section {
+    scroll-margin-top: 80px; /* Adjust to match your navbar's height */
+  }
