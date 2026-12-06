@@ -8,6 +8,11 @@ body {
   font-family: "Karla", sans-serif;
   background-color: #000000;
   color: #ffffff;
+
+}
+
+body{
+ zoom: 80%;  
 }
 
 .hero_for_name {
@@ -469,3 +474,34 @@ body {
   #target-section {
     scroll-margin-top: 80px; /* Adjust to match your navbar's height */
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
