@@ -512,3 +512,37 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", checkScroll, { passive: true });
   checkScroll();
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+async function runJavaProject(jarPath, mainClass, title) {
+  document.getElementById("javaRunTitle").textContent = title || "Run Java";
+  document.getElementById("javaRunModal").classList.add("active");
+  const box = document.getElementById("javaDisplay");
+  box.textContent = "Loading Java...";
+  try {
+    if (!cheerpjReady) {
+      await cheerpjInit();
+      cheerpjReady = true;
+    }
+    box.textContent = "";
+    const displayWidth = Math.min(800, Math.max(280, window.innerWidth - 96));
+    const displayHeight = Math.min(500, Math.max(220, Math.floor(window.innerHeight * 0.55)));
+    cheerpjCreateDisplay(displayWidth, displayHeight, box);
+    await cheerpjRunMain(mainClass, "/app/" + jarPath);
+  } catch (e) {
+    box.textContent = "Could not run: " + e;
+  }
+}
