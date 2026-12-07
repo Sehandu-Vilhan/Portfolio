@@ -682,6 +682,19 @@ function smoothScrollToProjects(event) {
     bob = 0; render();                 // back to the static frame
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
   function tick(now) {
     var dt = Math.min((now - last) / 1000, 0.05);
     last = now;
@@ -730,6 +743,22 @@ else {
     requestAnimationFrame(tick);
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
   function isTyping(e) {
     var t = e.target;
     return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' ||
@@ -762,3 +791,15 @@ else {
   last = performance.now();
   requestAnimationFrame(tick);
 })();
+
+
+
+
+
+
+
+
+
+
+
+
