@@ -546,3 +546,43 @@ async function runJavaProject(jarPath, mainClass, title) {
     box.textContent = "Could not run: " + e;
   }
 }
+
+
+
+
+function smoothScrollToProjects(event) {
+  if (event) event.preventDefault();
+
+  const mobileMenuCheckbox = document.getElementById("check");
+  if (mobileMenuCheckbox && mobileMenuCheckbox.checked) {
+    mobileMenuCheckbox.checked = false;
+  }
+
+  const target = document.getElementById("projectsContainer");
+  if (!target) return;
+
+  const targetPosition = target.getBoundingClientRect().top + window.scrollY - 30;
+  const startPosition = window.scrollY;
+  const distance = targetPosition - startPosition;
+  const duration = 1500; // Speed in ms (1500 = 1.5 seconds; increase for slower scroll)
+  let startTime = null;
+
+  function animation(currentTime) {
+    if (startTime === null) startTime = currentTime;
+    const timeElapsed = currentTime - startTime;
+    const progress = Math.min(timeElapsed / duration, 1);
+
+    // Smooth ease-in-out curve
+    const ease = progress < 0.5
+      ? 2 * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+    window.scrollTo(0, startPosition + distance * ease);
+
+    if (timeElapsed < duration) {
+      requestAnimationFrame(animation);
+    }
+  }
+
+  requestAnimationFrame(animation);
+}
