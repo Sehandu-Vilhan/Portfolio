@@ -1,4 +1,4 @@
-// Admin Password: 123      Upload method / functions  in Upload Java Project & Code 90% built by AI
+// Admin Password: 123  
 
 document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('statusModal');
