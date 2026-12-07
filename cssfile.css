@@ -636,3 +636,12 @@ section.hero_for_name {
   min-height: auto;
   padding-bottom: 1.5rem;
 }
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+#projectsContainer {
+  scroll-margin-top: 2rem;
+}
