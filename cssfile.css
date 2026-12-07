@@ -12,6 +12,7 @@ body {
 
 .hero_for_name {
     padding-left: clamp(1.25rem, 5vw, 5rem);
+    padding-right: clamp(1.25rem, 5vw, 5rem);
 }
 
 /* Custom Oswald Name Style */
@@ -23,6 +24,15 @@ body {
   font-size: clamp(2.25rem, 4vw, 3.75rem);
   line-height: 1.1;
   color: #ffffff !important;
+  margin-bottom: 0;
+}
+
+.greeting-line {
+  display: block;
+}
+
+.name-gradient {
+  display: block;
 }
 
 /* Custom Pill / Sausage Status Button Styles */
@@ -237,15 +247,18 @@ body {
     transition: all 0.2s ease-in-out;
     font-family: Arial, Helvetica, sans-serif;
     cursor: pointer;
-    text-decoration: none;
+    text-decoration: none !important;
     user-select: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
 }
 
 .btn-101:hover {
     transform: translateY(-2px);
     box-shadow: 0px 6px 0px #0072ff;
+    text-decoration: none !important;
 }
 
 .btn-101:active {
@@ -266,7 +279,24 @@ body {
 
 .pclass {
   margin-left: clamp(1.25rem, 5vw, 5rem);
+  margin-right: clamp(1.25rem, 5vw, 5rem);
   font-size: clamp(1rem, 1.3vw, 1.25rem);
+}
+
+.pclass-text {
+  max-width: 62ch;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-actions a {
+  text-decoration: none !important;
 }
 
 #dynamicRoleText {
@@ -283,6 +313,12 @@ body {
 @keyframes blinkCursor {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+
+.bubble-center-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
 }
 
 /* Bubble Menu Wrapper */
@@ -343,7 +379,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
+  text-decoration: none !important;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
   opacity: 0;
@@ -359,6 +395,7 @@ body {
   color: #000000;
   border-color: #10b981;
   transform: translate(var(--x), var(--y)) scale(1.15) !important;
+  text-decoration: none !important;
 }
 
 /* Active State triggered by JS / Hover with delay */
@@ -381,6 +418,7 @@ body {
   box-shadow: 1px 1px 3px rgba(0,0,0,0.15);
   position: relative;
   overflow: hidden;
+  margin-left: clamp(1.25rem, 5vw, 5rem);
 }
 
 .noselect, .noselect span {
@@ -437,15 +475,21 @@ body {
   justify-content: center !important;
 }
 
+.clock-row {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
 #timeSweepCounter {
   display: block !important;
   width: fit-content !important;
-  margin-left: clamp(0rem, 2vw, 5rem) !important;
-  margin-right: auto !important;
+  margin-left: auto !important;
+  margin-right: clamp(1rem, 4vw, 4rem) !important;
   margin-bottom: 0.35rem !important;
-  text-align: left !important;
+  text-align: right !important;
   font-family: "Oswald", sans-serif !important;
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem) !important;
+  font-size: clamp(2rem, 3.5vw, 3.25rem) !important;
   font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important;
   letter-spacing: 0.08em !important;
@@ -478,84 +522,55 @@ body {
   }
 }
 
-
-#timeSweepCounter {
-  display: block !important;
-  width: fit-content !important;
-  margin-left: auto !important;
-  margin-right: clamp(1.5rem, 6vw, 6rem) !important;
-  margin-bottom: 0.35rem !important;
-  text-align: right !important;
-  font-family: "Oswald", sans-serif !important;
-  font-size: clamp(2rem, 3.5vw, 3.25rem) !important;
-  font-weight: 700 !important;
-  font-variant-numeric: tabular-nums !important;
-  letter-spacing: 0.08em !important;
-  line-height: 1.05 !important;
-  background: linear-gradient(135deg, #050508 0%, #3b0764 40%, #1d4ed8 75%, #38bdf8 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(-1px 0px 2px rgba(255, 255, 255, 0.25))
-          drop-shadow(0 0 14px rgba(109, 40, 217, 0.45)) !important;
-          
-}
-
-
-
-
-
-
-
-
-
   /* Google Fonts Link */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-* {
-  padding: 0;
-  margin: 0;
-  text-decoration: none;
-  list-style: none;
-  box-sizing: border-box;
-}
-body {
-  font-family: "Montserrat", sans-serif;
-}
-nav {
+@import url('[https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap](https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap)');
+
+nav.portfolio-nav {
   background: #0082e6;
   height: 80px;
   width: 100%;
+  font-family: "Montserrat", sans-serif;
+  position: relative;
+  z-index: 1000;
 }
-label.logo {
+nav.portfolio-nav label.logo {
   color: white;
   font-size: 25px;
   line-height: 80px;
-  padding: 0 100px;
+  padding: 0 clamp(24px, 6vw, 100px);
   font-weight: bold;
+  text-decoration: none;
 }
-nav ul {
+nav.portfolio-nav ul {
   float: right;
-  margin-right: 20px;
+  margin-right: clamp(12px, 3vw, 40px);
+  margin-bottom: 0;
+  list-style: none;
 }
-nav ul li {
+nav.portfolio-nav ul li {
   display: inline-block;
   line-height: 80px;
   margin: 0 5px;
+  list-style: none;
 }
-nav ul li a {
+nav.portfolio-nav ul li a {
   color: white;
   font-size: 17px;
   padding: 7px 13px;
   border-radius: 3px;
   text-transform: uppercase;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
-a.active,
-a:hover {
+nav.portfolio-nav ul li a.active,
+nav.portfolio-nav ul li a:hover {
   background: #1b9bff;
   transition: .5s;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
-.checkbtn {
+nav.portfolio-nav .checkbtn {
   font-size: 22px;
   color: white;
   float: right;
@@ -564,26 +579,26 @@ a:hover {
   cursor: pointer;
   display: none;
 }
-#check {
+nav.portfolio-nav #check {
   display: none;
 }
 @media (max-width: 1050px) {
-  label.logo {
+  nav.portfolio-nav label.logo {
     padding-left: 30px;
   }
-  nav ul li a {
+  nav.portfolio-nav ul li a {
     font-size: 16px;
   }
 }
 /* Responsive media query code for small screen */
 @media (max-width: 890px) {
-  .checkbtn {
+  nav.portfolio-nav .checkbtn {
     display: block;
   }
-  label.logo {
+  nav.portfolio-nav label.logo {
     font-size: 22px;
   }
-  ul {
+  nav.portfolio-nav ul {
     position: fixed;
     width: 100%;
     height: 100vh;
@@ -592,26 +607,28 @@ a:hover {
     left: -100%;
     text-align: center;
     transition: all .5s;
+    margin-right: 0;
+    padding-left: 0;
   }
-  nav ul li {
+  nav.portfolio-nav ul li {
     display: block;
     margin: 50px 0;
     line-height: 30px;
   }
-  nav ul li a {
+  nav.portfolio-nav ul li a {
     font-size: 20px;
   }
-  a:hover,
-  a.active {
+  nav.portfolio-nav ul li a:hover,
+  nav.portfolio-nav ul li a.active {
     background: none;
     color: #0082e6;
   }
-  #check:checked~ul {
+  nav.portfolio-nav #check:checked~ul {
     left: 0;
   }
 }
-section {
-  background: url("bg.jpg") no-repeat;
+section.hero_for_name {
+  background: url("bg.jpg") no-repeat center center;
   background-size: cover;
-  height: calc(100vh - 80px);
+  min-height: calc(100vh - 80px);
 }
