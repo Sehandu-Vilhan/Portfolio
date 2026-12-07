@@ -586,3 +586,16 @@ function smoothScrollToProjects(event) {
 
   requestAnimationFrame(animation);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
