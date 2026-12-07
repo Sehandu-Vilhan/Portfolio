@@ -602,3 +602,142 @@ function smoothScrollToProjects(event) {
 // 55555555555555555555555555555555555555555555555555
 
 
+/* Hero car widget: moves ONE <img> and swaps sprite frames. No canvas, no keyframes. */
+(function () {
+  'use strict';
+
+  var zone  = document.getElementById('carZone');
+  var car   = document.getElementById('car');
+  var body  = document.getElementById('carBody');
+  if (!zone || !car || !body) return;
+  var wheels = car.querySelectorAll('.car-wheel');
+
+  var DIR = 'img/car-';
+  var FRAMES = {                       // [static, motion-lines]
+    left:  ['side-left.png',  'side-left-bob.png'],
+    right: ['side-right.png', 'side-right-bob.png'],
+    up:    ['top-up.png',     'top-up-bob.png'],
+    down:  ['top-down.png',   'top-down-bob.png']
+  };
+  // wheel frames cycle while driving: [file, width % of car]
+  var WHEEL_FRAMES = [
+    ['wheel-spin.png', 24.5], ['wheel.png', 22],
+    ['wheel-spin2.png', 26.3], ['wheel2.png', 22]
+  ];
+  var KEYMAP = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd' };
+
+  var SPEED = 230;      // pixels per second
+  var FRAME_MS = 110;   // how fast the images swap
+
+  var keys = {};
+  var x = 0, y = 0, dir = 'right', bob = 0, wheelStep = 0;
+  var moving = false, frameTimer = null, last = 0, shownSrc = '';
+
+  // preload every frame so swapping never flickers
+  Object.keys(FRAMES).forEach(function (d) {
+    FRAMES[d].forEach(function (f) { new Image().src = DIR + f; });
+  });
+  WHEEL_FRAMES.forEach(function (w) { new Image().src = DIR + w[0]; });
+
+  function clampAndPlace() {
+    var hw = car.offsetWidth / 2, hh = car.offsetHeight / 2;
+    x = Math.max(hw, Math.min(x, zone.clientWidth - hw));
+    y = Math.max(hh, Math.min(y, zone.clientHeight - hh));
+    car.style.left = x + 'px';
+    car.style.top = y + 'px';
+  }
+
+  function render() {
+    var isTop = (dir === 'up' || dir === 'down');
+    car.classList.toggle('is-top', isTop);
+    car.classList.toggle('is-side', !isTop);
+    car.classList.toggle('is-moving', moving);
+
+    var src = DIR + FRAMES[dir][bob];
+    if (src !== shownSrc) { body.src = src; shownSrc = src; }
+
+    if (moving && !isTop) {
+      var wf = WHEEL_FRAMES[wheelStep];
+      for (var i = 0; i < wheels.length; i++) {
+        wheels[i].src = DIR + wf[0];
+        wheels[i].style.width = wf[1] + '%';
+      }
+    }
+  }
+
+  function startFrames() {
+    if (frameTimer) return;
+    bob = 1; wheelStep = 0; render();
+    frameTimer = setInterval(function () {
+      bob = bob ? 0 : 1;
+      wheelStep = (wheelStep + 1) % WHEEL_FRAMES.length;
+      render();
+    }, FRAME_MS);
+  }
+
+  function stopFrames() {
+    if (!frameTimer) return;
+    clearInterval(frameTimer);
+    frameTimer = null;
+    bob = 0; render();                 // back to the static frame
+  }
+
+  function tick(now) {
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    var dx = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+    var dy = (keys.s ? 1 : 0) - (keys.w ? 1 : 0);
+    var nowMoving = (dx !== 0 || dy !== 0);
+
+    if (nowMoving) {
+      if (dx !== 0 && dy !== 0) { dx *= 0.7071; dy *= 0.7071; }  // same speed on diagonals
+      x += dx * SPEED * dt;
+      y += dy * SPEED * dt;
+
+      // sprite direction: left/right wins on diagonals
+      var newDir = dx < 0 ? 'left' : dx > 0 ? 'right' : dy < 0 ? 'up' : 'down';
+      if (newDir !== dir) { dir = newDir; render(); }
+      zone.classList.add('has-driven');
+      clampAndPlace();
+    }
+
+    if (nowMoving !== moving) {
+      moving = nowMoving;
+      if (moving) startFrames(); else stopFrames();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function isTyping(e) {
+    var t = e.target;
+    return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' ||
+                 t.tagName === 'SELECT' || t.isContentEditable);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = KEYMAP[e.code];
+    if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isTyping(e) || zone.offsetParent === null) return;
+    if (document.querySelector('.modal-backdrop-custom.active')) return; // a popup is open
+    e.preventDefault();                 // stops page scrolling
+    keys[k] = true;
+  });
+
+  document.addEventListener('keyup', function (e) {
+    var k = KEYMAP[e.code];
+    if (k) keys[k] = false;
+  });
+
+  window.addEventListener('blur', function () { keys = {}; });
+  window.addEventListener('resize', clampAndPlace);
+  body.addEventListener('load', clampAndPlace);
+
+  // start in the middle of the box
+  x = zone.clientWidth / 2;
+  y = zone.clientHeight / 2;
+  render();
+  clampAndPlace();
+  last = performance.now();
+  requestAnimationFrame(tick);
+})();

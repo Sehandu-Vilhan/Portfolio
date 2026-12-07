@@ -72,6 +72,12 @@
 
 
 
+
+
+
+
+  
+
   <section class="hero_for_name">
 
     <!-- Trigger Button -->
@@ -160,6 +166,19 @@
     <div class="clock-row">
       <span id="timeSweepCounter">00:00:00</span>
     </div>
+
+
+    <!-- ===== CAR WIDGET (WASD) : start ===== -->
+    <div class="car-zone" id="carZone" aria-hidden="true">
+      <span class="car-hint">W A S D</span>
+      <div class="car is-side" id="car">
+        <img class="car-body" id="carBody" src="img/car-side-right.png" alt="" draggable="false">
+        <img class="car-wheel w-back"  src="img/car-wheel.png" alt="" draggable="false">
+        <img class="car-wheel w-front" src="img/car-wheel.png" alt="" draggable="false">
+      </div>
+    </div>
+    <!-- ===== CAR WIDGET (WASD) : end ===== -->
+
 
     <p class="oswald-name">
       <span class="greeting-line" style="color: #64748b; font-weight: 300;">Hi, I'm</span>
@@ -326,6 +345,8 @@
 
 
   
+  <!-- car widget script (needs car.js + img/car-*.png) -->
+  <script src="car.js"></script>
   <script src="style.js"></script>
 </body>
 

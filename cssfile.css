@@ -669,6 +669,78 @@ html {
 
 
 
+/* ===== Hero car widget (add at the VERY END of cssfile.css) ===== */
+
+/* the hero must be the positioning parent + have room for the box */
+section.hero_for_name {
+  position: relative;
+  min-height: 20rem;
+}
+
+/* bounded driving box on the right side of the hero */
+.car-zone {
+  position: absolute;
+  top: 6rem;                 /* stays under your clock */
+  bottom: 1rem;
+  right: clamp(1.25rem, 5vw, 5rem);
+  width: clamp(260px, 30vw, 440px);
+  overflow: hidden;          /* car can never leave the box */
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+  user-select: none;
+}
+
+.car-hint {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.75);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.car-zone.has-driven .car-hint { opacity: 0; }
+
+/* the car: JS only changes left / top (its centre) */
+.car {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.car-body {
+  display: block;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.car.is-side .car-body { width: 120px; }   /* left / right sprites */
+.car.is-top  .car-body { width: 68px; }    /* up / down sprites   */
+
+/* wheel overlays: only for side views, only while driving */
+.car-wheel {
+  position: absolute;
+  top: 80%;
+  width: 22%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+.car.is-side.is-moving .car-wheel { display: block; }
+.car-wheel.w-back  { left: 21%; }
+.car-wheel.w-front { left: 79%; }
+
+/* no keyboard on phones / small screens */
+@media (max-width: 991px) {
+  .car-zone { display: none; }
+}
 
 
 
