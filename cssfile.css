@@ -486,15 +486,15 @@ body {
   width: fit-content !important;
   margin-left: auto !important;
   margin-right: clamp(1rem, 4vw, 4rem) !important;
-  margin-top: 1.5rem !important;
-  margin-bottom: 1rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
   text-align: right !important;
   font-family: "Oswald", sans-serif !important;
   font-size: clamp(2.5rem, 4.5vw, 4rem) !important;
   font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important;
   letter-spacing: 0.08em !important;
-  line-height: 1.05 !important;
+  line-height: 1.1 !important;
   background: linear-gradient(135deg, #050508 0%, #3b0764 40%, #1d4ed8 75%, #38bdf8 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
