@@ -630,7 +630,7 @@ function smoothScrollToProjects(event) {
   var FRAME_MS = 110;   // how fast the images swap
 
   var keys = {};
-  var x = 0, y = 0, dir = 'right', bob = 0, wheelStep = 0;
+ var x = 0, y = 0, dir = 'left', bob = 0, wheelStep = 0;
   var moving = false, frameTimer = null, last = 0, shownSrc = '';
 
   // preload every frame so swapping never flickers
@@ -692,8 +692,29 @@ function smoothScrollToProjects(event) {
 
     if (nowMoving) {
       if (dx !== 0 && dy !== 0) { dx *= 0.7071; dy *= 0.7071; }  // same speed on diagonals
-      x += dx * SPEED * dt;
-      y += dy * SPEED * dt;
+   
+x += dx * SPEED * dt;
+
+// Calculate the next vertical position
+var nextY = y + dy * SPEED * dt;
+
+var halfHeight = car.offsetHeight / 2;
+var topLimit = halfHeight;
+var bottomLimit = zone.clientHeight - halfHeight;
+
+// Scroll only when the car reaches an edge
+if (nextY < topLimit) {
+  window.scrollBy(0, nextY - topLimit);
+  y = topLimit;
+}
+else if (nextY > bottomLimit) {
+  window.scrollBy(0, nextY - bottomLimit);
+  y = bottomLimit;
+}
+else {
+  y = nextY;
+}
+
 
       // sprite direction: left/right wins on diagonals
       var newDir = dx < 0 ? 'left' : dx > 0 ? 'right' : dy < 0 ? 'up' : 'down';
