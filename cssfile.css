@@ -486,10 +486,11 @@ body {
   width: fit-content !important;
   margin-left: auto !important;
   margin-right: clamp(1rem, 4vw, 4rem) !important;
-  margin-bottom: 0.35rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1rem !important;
   text-align: right !important;
   font-family: "Oswald", sans-serif !important;
-  font-size: clamp(2rem, 3.5vw, 3.25rem) !important;
+  font-size: clamp(2.5rem, 4.5vw, 4rem) !important;
   font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important;
   letter-spacing: 0.08em !important;
@@ -627,8 +628,11 @@ nav.portfolio-nav #check {
     left: 0;
   }
 }
+
 section.hero_for_name {
   background: url("bg.jpg") no-repeat center center;
   background-size: cover;
-  min-height: calc(100vh - 80px);
+  height: auto;
+  min-height: auto;
+  padding-bottom: 1.5rem;
 }
