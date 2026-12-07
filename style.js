@@ -718,7 +718,7 @@ function smoothScrollToProjects(event) {
   document.addEventListener('keydown', function (e) {
     var k = KEYMAP[e.code];
     if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (isTyping(e) || zone.offsetParent === null) return;
+  if (isTyping(e) || zone.getClientRects().length === 0) return;
     if (document.querySelector('.modal-backdrop-custom.active')) return; // a popup is open
     e.preventDefault();                 // stops page scrolling
     keys[k] = true;
@@ -734,7 +734,7 @@ function smoothScrollToProjects(event) {
   body.addEventListener('load', clampAndPlace);
 
   // start in the middle of the box
-  x = zone.clientWidth / 2;
+ x = zone.clientWidth - 100;
   y = zone.clientHeight / 2;
   render();
   clampAndPlace();

@@ -677,20 +677,23 @@ section.hero_for_name {
   min-height: 20rem;
 }
 
-/* bounded driving box on the right side of the hero */
+
+/* Full-screen driving area */
 .car-zone {
-  position: absolute;
-  top: 6rem;                 /* stays under your clock */
-  bottom: 1rem;
-  right: clamp(1.25rem, 5vw, 5rem);
-  width: clamp(260px, 30vw, 440px);
-  overflow: hidden;          /* car can never leave the box */
-  border: 1px dashed rgba(255, 255, 255, 0.35);
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(4px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
   user-select: none;
+  pointer-events: none;
+  z-index: 20;
 }
+
 
 .car-hint {
   position: absolute;
