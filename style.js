@@ -799,6 +799,6 @@ else {
 defef
 
 FontFacef
-FontFaceff
+Font
 FontFace
 ReferenceEr
